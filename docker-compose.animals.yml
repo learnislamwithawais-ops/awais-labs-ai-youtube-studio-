@@ -1,0 +1,23 @@
+services:
+  funny-animals:
+    build: .
+    container_name: awais-funny-animals
+    restart: unless-stopped
+    command: ["uvicorn","funny_animals.main:app","--host","0.0.0.0","--port","8010"]
+    environment:
+      OLLAMA_URL: http://ollama:11434
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-llama3.2}
+      ANIMALS_DATA: /app/animals-data
+      COMFYUI_URL: ${COMFYUI_URL:-}
+      COMFYUI_WORKFLOW_FILE: /app/funny_animals/workflow_api.json
+      COMFYUI_PROMPT_NODE_ID: ${COMFYUI_PROMPT_NODE_ID:-}
+    ports:
+      - "8010:8010"
+    volumes:
+      - animals_data:/app/animals-data
+      - ./funny_animals:/app/funny_animals:ro
+    depends_on:
+      ollama:
+        condition: service_healthy
+volumes:
+  animals_data:
