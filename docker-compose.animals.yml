@@ -15,7 +15,7 @@ services:
       - "8010:8010"
     volumes:
       - animals_data:/app/animals-data
-      - ./funny_animals/workflow_api.json:/app/funny_animals/workflow_api.json:ro
+      - ./funny_animals:/app/funny_animals:ro
     depends_on:
       ollama:
         condition: service_healthy
